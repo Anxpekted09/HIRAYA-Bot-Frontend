@@ -50,7 +50,7 @@ function updateLayout() {
 
 // --- 5. DRAG LOGIC (Simplified & Robust) ---
 
-chatBtn.addEventListener("mousedown", (e) => {
+chatBtn.addEventListener("pointerdown", (e) => {
     isDragging = true;
     hasMoved = false;
     
@@ -71,7 +71,7 @@ chatBtn.addEventListener("mousedown", (e) => {
     chatBtn.style.cursor = "grabbing";
 });
 
-document.addEventListener("mousemove", (e) => {
+document.addEventListener("pointermove", (e) => {
     if (!isDragging) return;
 
     const dx = e.clientX - startX;
@@ -103,7 +103,7 @@ document.addEventListener("mousemove", (e) => {
     }
 });
 
-document.addEventListener("mouseup", () => {
+document.addEventListener("pointerup", () => {
     isDragging = false;
     chatBtn.style.cursor = "pointer";
 });
@@ -827,7 +827,10 @@ const BAD_WORDS = [
 function censorText(text) {
     // The \b ensures we only match whole words (so "glass" doesn't trigger "ass")
     // "gi" means Global (check whole sentence) and Case-Insensitive
-    const profanityRegex = new RegExp("\\b(" + BAD_WORDS.join("|") + ")\\b", "gi");
+    const profanityRegex = new RegExp(
+    "\\b(" + [...BAD_WORDS].sort((a, b) => b.length - a.length).join("|") + ")\\b",
+    "gi"
+);
     
     return text.replace(profanityRegex, function(match) {
         return "*".repeat(match.length); // Replaces "gago" with "****"
@@ -956,7 +959,7 @@ function sendMessage() {
 
 sendBtn.addEventListener("click", sendMessage);
 
-userInput.addEventListener("keypress", function(event) {
+userInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         sendMessage();
     }
